@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block titulo %}Formulario | Informe{% endblock %}
+{% block clase_main %}ancho{% endblock %}
+{% block contenido %}
+<div class="pila">
+  <div class="encabezado">
+    <div class="alerta exito bienvenida">{{ ico("how_to_reg") }}<p>Bienvenido(a), {{ usuario.nombre }} ✌️</p></div>
+    <div class="accion"><button type="button" class="boton boton-cerrar" id="btn-cerrar-sesion">Cerrar Sesión</button></div>
+  </div>
+  <div class="titulo-caja"><h2>Formulario {{ area.nombre }}</h2></div>
+</div>
+<hr class="divisor">
+
+<div class="bloque-form">
+  <div class="campo">
+    <span class="etiqueta" id="lbl-conceptos">Conceptos</span>
+    <div class="multiselect" id="multiselect">
+      <div class="ms-control" id="ms-control">
+        <div class="ms-valores" id="ms-valores">
+          <input class="ms-input" id="ms-input" type="text" role="combobox" aria-expanded="false"
+                 aria-controls="ms-lista" aria-labelledby="lbl-conceptos" autocomplete="off"
+                 placeholder="💡Por favor seleccione los conceptos...">
+        </div>
+        <div class="ms-acciones">
+          <button type="button" id="ms-limpiar" class="oculto" aria-label="Quitar todos" tabindex="-1">{{ ico("cancel", "ico-limpiar") }}</button>
+          <button type="button" id="ms-flecha" aria-label="Abrir lista" tabindex="-1">{{ ico("expand_more", "ico-flecha") }}</button>
+        </div>
+      </div>
+      <ul class="ms-lista oculto" id="ms-lista" role="listbox" aria-multiselectable="true"></ul>
+    </div>
+  </div>
+
+  <div class="tabla-filas oculto" id="tabla-filas" role="table" aria-label="Registros a enviar">
+    <div class="fila fila-encabezado" role="row">
+      <span class="c-concepto" role="columnheader">Conceptos</span>
+      <span class="c-anio" role="columnheader">Año</span>
+      <span class="c-mes" role="columnheader">Mes</span>
+      <span class="c-esp" role="columnheader">Especificación</span>
+      <span class="c-ciudad" role="columnheader">Ciudad</span>
+      <span class="c-valor" role="columnheader">Valores</span>
+      <span class="c-guia" role="columnheader">Guía</span>
+      <span class="c-dup"></span><span class="c-del"></span>
+    </div>
+    <div class="tabla-filas" id="filas"></div>
+  </div>
+
+  {% if datos.soloConsulta %}
+  <div class="alerta info oculto" id="aviso-consulta">{{ ico("info") }}<p>Perfil de solo consulta: el envío de registros está deshabilitado.</p></div>
+  {% endif %}
+  <button type="button" class="boton boton-ancho oculto" id="btn-enviar"{% if datos.soloConsulta %} disabled{% endif %}>{{ ico("send") }}<span>Enviar Todo (<span id="total-registros">0</span>)</span></button>
+</div>
+
+<script type="application/json" id="datos-formulario">{{ datos | tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/formulario.js') }}?v={{ version }}"></script>{% endblock %}

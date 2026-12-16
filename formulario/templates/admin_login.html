@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Formulario | Administrar usuarios{% endblock %}
+{% block clase_main %}centrado{% endblock %}
+{% block contenido %}
+<div class="titulo-caja"><h2>Administrar usuarios</h2></div>
+<hr class="divisor">
+<form id="form-admin-login" class="tarjeta-login" novalidate autocomplete="off">
+  <div class="alerta info">{{ ico("info") }}<p>Sección solo para administradores. Ingrese con su usuario y PIN.</p></div>
+  <div class="login-campos">
+    <label class="campo" for="usuario">
+      <span class="etiqueta">Usuario administrador:</span>
+      <span class="entrada">{{ ico("account_circle") }}<input id="usuario" name="usuario" placeholder="Ej: usuario" autocomplete="username" autofocus></span>
+    </label>
+    <label class="campo" for="pin">
+      <span class="etiqueta">Pin:</span>
+      <span class="entrada">{{ ico("passkey") }}<input id="pin" name="pin" type="password" placeholder="Ej: 1234" autocomplete="current-password"><button type="button" class="ver-pin" id="ver-pin" aria-label="Mostrar PIN" tabindex="-1">{{ ico("visibility") }}</button></span>
+    </label>
+    <div class="acciones-fila">
+      <button type="submit" class="boton" id="btn-login">{{ ico("login") }}<span>Ingresar</span></button>
+      <a class="enlace" href="{{ url_for('login') }}">Volver al formulario</a>
+    </div>
+  </div>
+  <div id="alertas-login" class="alertas" role="status"></div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}?v={{ version }}"></script>{% endblock %}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block titulo %}Formulario{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/app_icon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}?v={{ version }}">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    {%- for nombre, trazo in ICONOS.items() %}
+    <symbol id="i-{{ nombre }}" viewBox="{{ VIEWBOX }}"><path d="{{ trazo }}"/></symbol>
+    {%- endfor %}
+  </svg>
+
+  <aside class="sidebar">
+    <img src="{{ url_for('static', filename='img/sidebar.png') }}" alt="Formulario en línea">
+  </aside>
+
+  <main class="principal {% block clase_main %}{% endblock %}">
+    <div class="contenido">
+      {% block contenido %}{% endblock %}
+      <hr class="divisor tras-bloque">
+      <img class="footer-marcas" src="{{ url_for('static', filename='img/footer_brands.svg') }}" alt="Brands">
+    </div>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/comun.js') }}?v={{ version }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

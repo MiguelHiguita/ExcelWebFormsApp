@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titulo %}Formulario | Administrar usuarios{% endblock %}
+{% block clase_main %}ancho{% endblock %}
+{% block contenido %}
+<div class="pila">
+  <div class="encabezado">
+    <div class="alerta info bienvenida">{{ ico("how_to_reg") }}<p>Administración de usuarios: {{ admin.nombre }}</p></div>
+    <div class="accion"><button type="button" class="boton boton-cerrar" id="btn-salir-admin">{{ ico("logout") }}<span>Salir</span></button></div>
+  </div>
+  <div class="titulo-caja"><h2>Administrar usuarios</h2></div>
+</div>
+<hr class="divisor">
+
+<div class="bloque-form">
+  <p class="nota-archivo">Archivo único de usuarios (lo usan todas las copias del formulario): <code>{{ archivo }}</code></p>
+  <div class="barra-admin">
+    <span class="entrada buscar">{{ ico("account_circle") }}<input id="buscar" type="search" placeholder="Buscar por usuario, nombre o área" aria-label="Buscar usuarios" autocomplete="off"></span>
+    <button type="button" class="boton" id="btn-nuevo">{{ ico("how_to_reg") }}<span>Nuevo usuario</span></button>
+  </div>
+  <div id="alertas-admin" class="alertas" role="status"></div>
+  <div class="tabla-usuarios-cont">
+    <table class="tabla-usuarios">
+      <thead>
+        <tr><th>Usuario</th><th>Nombre</th><th>Área</th><th>Estado</th><th>Rol</th><th class="col-acciones">Acciones</th></tr>
+      </thead>
+      <tbody id="cuerpo-usuarios"><tr><td colspan="6" class="vacio">Cargando usuarios…</td></tr></tbody>
+    </table>
+  </div>
+  <p class="nota-archivo" id="resumen"></p>
+</div>
+
+<script type="application/json" id="datos-admin">{{ datos | tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}?v={{ version }}"></script>{% endblock %}

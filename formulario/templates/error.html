@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Formulario | Error{% endblock %}
+{% block clase_main %}centrado{% endblock %}
+{% block contenido %}
+<div class="titulo-caja"><h2>Formulario Informe Mensual</h2></div>
+<hr class="divisor">
+<div class="alerta error">{{ ico("error") }}<p>{{ mensaje }}</p></div>
+<p><a href="{{ url_for('inicio') }}">Volver a intentar</a></p>
+{% endblock %}
